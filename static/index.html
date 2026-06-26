@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dongklang Classroom Manager - Teacher Dashboard</title>
+    <!-- Google Fonts: Inter & Sarabun -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-graduation-cap brand-icon"></i>
+                <div class="brand-text">
+                    <h2>DK Classroom</h2>
+                    <span>Teacher Console v1.0</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard"><i class="fa-solid fa-desktop"></i> แดชบอร์ดห้องเรียน</a>
+                <a href="#" class="nav-item" id="nav-files"><i class="fa-solid fa-folder-open"></i> จัดการไฟล์ & ใบงาน</a>
+                <a href="#" class="nav-item" id="nav-settings"><i class="fa-solid fa-sliders"></i> ตั้งค่าความปลอดภัย</a>
+            </nav>
+            <div class="server-info-box">
+                <div class="info-title"><i class="fa-solid fa-network-wired"></i> IP สำหรับเครื่องนักเรียน</div>
+                <div class="info-value" id="server-ip">กำลังตรวจสอบ...</div>
+                <div class="info-hint">ให้ใส่ IP นี้ในเครื่องนักเรียน</div>
+            </div>
+            <div class="theme-toggle-container">
+                <button id="theme-toggle-btn" class="theme-toggle-btn">
+                    <i class="fa-solid fa-moon"></i> สลับโหมดมืด/สว่าง
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <h1>แผงควบคุมระบบจัดการห้องเรียน</h1>
+                    <p class="subtitle">โรงเรียนดงกลาง — จัดการ เรียนรู้ ควบคุม อย่างมีประสิทธิภาพ</p>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">ห้องเรียนเชื่อมต่ออยู่</span>
+                    </div>
+                    <div class="student-count-badge">
+                        นักเรียน: <span id="student-count">0</span> เครื่อง
+                    </div>
+                </div>
+            </header>
+
+            <!-- Section 1: Dashboard (Default View) -->
+            <section id="section-dashboard" class="content-section active">
+                <!-- Toolbar Commands -->
+                <div class="action-toolbar">
+                    <div class="toolbar-group">
+                        <button id="btn-lock-all" class="btn btn-danger"><i class="fa-solid fa-lock"></i> ล็อกหน้าจอทั้งหมด</button>
+                        <button id="btn-unlock-all" class="btn btn-success"><i class="fa-solid fa-lock-open"></i> ปลดล็อกทั้งหมด</button>
+                    </div>
+                    
+                    <div class="toolbar-group border-left">
+                        <button id="btn-broadcast" class="btn btn-primary"><i class="fa-solid fa-bullhorn"></i> บรอดแคสต์หน้าจอครู</button>
+                        <span id="broadcast-status" class="broadcast-status-badge hidden">กำลังบรอดแคสต์...</span>
+                    </div>
+
+                    <div class="toolbar-group border-left">
+                        <button id="btn-open-blocker" class="btn btn-warning"><i class="fa-solid fa-ban"></i> บล็อกเว็บ/แอปพลิเคชัน</button>
+                    </div>
+                    
+                    <div class="toolbar-group ml-auto">
+                        <button id="btn-refresh" class="btn btn-secondary"><i class="fa-solid fa-arrows-rotate"></i> รีเฟรช</button>
+                    </div>
+                </div>
+
+                <!-- Student Monitor Grid -->
+                <div class="student-grid" id="student-grid">
+                    <!-- Dynamic Student Cards will be rendered here -->
+                    <div class="empty-classroom-msg" id="empty-msg">
+                        <i class="fa-solid fa-users-slash"></i>
+                        <h3>ยังไม่มีนักเรียนเชื่อมต่อเข้ามา</h3>
+                        <p>กรุณาเปิดรันโปรแกรม Client (student.py) บนเครื่องของนักเรียนโดยใช้ IP เซิร์ฟเวอร์ด้านซ้าย</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Files & Assignments -->
+            <section id="section-files" class="content-section">
+                <div class="files-container">
+                    <div class="file-card glass">
+                        <h3><i class="fa-solid fa-cloud-arrow-up"></i> ส่งไฟล์และใบงานให้นักเรียน (File Distribution)</h3>
+                        <p class="card-desc">อัปโหลดไฟล์งานหรือเอกสารระบบจะส่งไปยังเครื่องนักเรียนทุกคน และเปิดขึ้นมาแสดงผลโดยอัตโนมัติ</p>
+                        
+                        <div class="drop-zone" id="file-drop-zone">
+                            <i class="fa-solid fa-file-invoice-dollar upload-icon"></i>
+                            <p>ลากไฟล์มาวางที่นี่ หรือ <span>คลิกเพื่อเลือกไฟล์</span></p>
+                            <input type="file" id="distribute-file-input" style="display: none;">
+                        </div>
+                        <div id="file-upload-progress" class="progress-bar-container hidden">
+                            <div class="progress-bar" id="distribute-progress"></div>
+                            <span class="progress-text" id="distribute-progress-text">กำลังอัปโหลด...</span>
+                        </div>
+                        <div class="quick-links-dist">
+                            <h4><i class="fa-solid fa-link"></i> ส่งลิงก์เว็บไซต์แบบด่วน</h4>
+                            <div class="link-send-group">
+                                <input type="url" id="quick-link-input" placeholder="https://example.com/assignment">
+                                <button id="btn-send-link" class="btn btn-primary">ส่งลิงก์</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="file-card glass">
+                        <div class="card-header-flex">
+                            <h3><i class="fa-solid fa-box-open"></i> ผลงานที่เก็บกลับมา (Collected Files)</h3>
+                            <button id="btn-collect-request" class="btn btn-secondary btn-sm"><i class="fa-solid fa-download"></i> เรียกเก็บไฟล์จากนักเรียน</button>
+                        </div>
+                        <p class="card-desc">ไฟล์งานที่เก็บกลับมาจากเครื่องนักเรียนจะบันทึกอัตโนมัติในโฟลเดอร์ของครู</p>
+                        
+                        <div class="collected-files-list">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ชื่อนักเรียน</th>
+                                        <th>ชื่อไฟล์</th>
+                                        <th>ขนาด</th>
+                                        <th>วันเวลาที่ส่ง</th>
+                                        <th>จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="collected-files-body">
+                                    <!-- Dynamic rows -->
+                                    <tr id="empty-files-row">
+                                        <td colspan="5" class="text-center">ยังไม่มีไฟล์ที่ส่งกลับมาในคาบนี้</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Settings & Block List -->
+            <section id="section-settings" class="content-section">
+                <div class="settings-container glass">
+                    <h3><i class="fa-solid fa-shield-halved"></i> การตั้งค่าการจำกัดความปลอดภัยของนักเรียน</h3>
+                    <p class="card-desc">เพิ่มคำสำคัญ (Keywords) ของชื่อเว็บหรือกระบวนการทำงานเพื่อบล็อกไม่ให้นักเรียนเข้าถึงในชั่วโมงเรียน</p>
+                    
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label for="blocked-apps-input">คำหลัก / ชื่อแอปพลิเคชันที่บล็อก (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
+                            <textarea id="blocked-apps-input" rows="4" placeholder="facebook, youtube, netflix, roblox, garena, chrome-game"></textarea>
+                            <small class="form-hint">หากพบคำเหล่านี้ในชื่อโปรแกรม หน้าต่างบราวเซอร์ หรือโปรเซสที่กำลังรัน โปรแกรมฝั่งนักเรียนจะปิดตัวการทำงานเหล่านั้นทันที</small>
+                        </div>
+                        <div class="form-group">
+                            <button id="btn-save-blocks" class="btn btn-primary"><i class="fa-solid fa-save"></i> บันทึกและปรับใช้เกณฑ์การบล็อกทันที</button>
+                        </div>
+                        
+                        <div class="current-blocks">
+                            <h4>เกณฑ์การจำกัดที่ทำงานอยู่:</h4>
+                            <div class="block-tags" id="active-block-tags">
+                                <!-- Tags will be dynamically loaded -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification system -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Remote Assistance Modal -->
+    <div id="remote-modal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gamepad"></i> การควบคุมระยะไกล: <span id="remote-student-name">...</span></h3>
+                <div class="modal-controls">
+                    <span class="control-status" id="remote-control-status"><i class="fa-solid fa-circle-check"></i> เชื่อมต่อเรียบร้อย</span>
+                    <button class="modal-close" id="btn-close-remote">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="remote-viewport-container">
+                    <canvas id="remote-canvas" width="1024" height="768"></canvas>
+                    <div class="remote-overlay-instructions">
+                        <p><i class="fa-solid fa-computer-mouse"></i> คลิกและเลื่อนเมาส์ในกรอบนี้เพื่อรีโมทควบคุมเครื่องนักเรียน | กดปุ่ม Esc เพื่อออกจากการควบคุม</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
