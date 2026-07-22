@@ -68,14 +68,14 @@ body {
 /* Sidebar Navigation */
 .sidebar {
     width: 280px;
-    background-color: var(--sidebar-bg);
+    background: var(--sidebar-bg);
     color: var(--sidebar-color);
     padding: 24px;
     display: flex;
     flex-direction: column;
     z-index: 10;
-    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
-    transition: background-color 0.3s;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+    transition: background 0.3s;
 }
 
 .brand {
@@ -106,7 +106,7 @@ body {
 
 .brand-text span {
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .nav-menu {
@@ -121,7 +121,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
     border-radius: 12px;
     font-weight: 500;
@@ -131,13 +131,13 @@ body {
 }
 
 .nav-item:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.12);
     color: #ffffff;
     transform: translateX(4px);
 }
 
 .nav-item.active {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
     font-weight: 700;
     border-left: 4px solid #fbbf24;
@@ -145,8 +145,8 @@ body {
 }
 
 .server-info-box {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 215, 0, 0.25);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 215, 0, 0.3);
     border-radius: 14px;
     padding: 16px;
     margin-bottom: 20px;
@@ -154,7 +154,7 @@ body {
 
 .info-title {
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.85);
     margin-bottom: 6px;
     text-transform: uppercase;
     font-weight: 600;
@@ -172,35 +172,36 @@ body {
 }
 
 .info-hint {
-    font-size: 0.7rem;
-    color: #64748b;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
     margin-top: 4px;
 }
 
 .theme-toggle-container {
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255,255,255,0.15);
     padding-top: 16px;
 }
 
 .theme-toggle-btn {
     width: 100%;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: #94a3b8;
-    padding: 10px;
-    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #ffffff;
+    padding: 11px;
+    border-radius: 10px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     font-size: 0.85rem;
+    font-weight: 600;
     transition: all 0.2s;
 }
 
 .theme-toggle-btn:hover {
-    background: rgba(255,255,255,0.1);
-    color: var(--sidebar-color);
+    background: rgba(255,255,255,0.2);
+    color: #ffffff;
 }
 
 /* Main Content Area */
