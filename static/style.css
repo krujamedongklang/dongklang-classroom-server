@@ -1,44 +1,46 @@
-/* Style System for Dongklang Classroom Manager */
+/* Style System for Dongklang Classroom Manager - Ban Dongklang School Identity */
 
-/* Color Palettes and Design Tokens */
+/* Color Palettes and Design Tokens - Crimson Red & Gold */
 :root {
-    --bg-primary: #f0f2f5;
+    --bg-primary: #fcf8f8;
     --bg-secondary: #ffffff;
-    --sidebar-bg: #1e293b;
-    --sidebar-color: #f8fafc;
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.4);
-    --glass-shadow: rgba(31, 38, 135, 0.08);
+    --sidebar-bg: linear-gradient(180deg, #7a0c12 0%, #9e1b22 100%);
+    --sidebar-color: #ffffff;
+    --text-primary: #2e090c;
+    --text-secondary: #7a484c;
+    --accent: #9e1b22;
+    --accent-hover: #7a0c12;
+    --accent-gold: #f59e0b;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(158, 27, 34, 0.15);
+    --glass-shadow: rgba(122, 12, 18, 0.08);
     
     --success: #10b981;
-    --danger: #ef4444;
-    --warning: #f59e0b;
-    --border-color: #e2e8f0;
-    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    --danger: #dc2626;
+    --warning: #d97706;
+    --border-color: #f5dcdb;
+    --card-shadow: 0 8px 32px 0 rgba(122, 12, 18, 0.08);
     
-    --font-heading: 'Inter', 'Sarabun', sans-serif;
+    --font-heading: 'Sarabun', 'Inter', sans-serif;
     --font-body: 'Sarabun', 'Inter', sans-serif;
 }
 
 [data-theme="dark"] {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --sidebar-bg: #090d16;
-    --sidebar-color: #f1f5f9;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --accent: #3b82f6;
-    --accent-hover: #60a5fa;
-    --glass-bg: rgba(30, 41, 59, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-shadow: rgba(0, 0, 0, 0.3);
+    --bg-primary: #140507;
+    --bg-secondary: #210a0e;
+    --sidebar-bg: linear-gradient(180deg, #120204 0%, #24070a 100%);
+    --sidebar-color: #fce8e9;
+    --text-primary: #fce8e9;
+    --text-secondary: #c99397;
+    --accent: #d92b35;
+    --accent-hover: #f03e49;
+    --accent-gold: #fbbf24;
+    --glass-bg: rgba(33, 10, 14, 0.85);
+    --glass-border: rgba(217, 43, 53, 0.25);
+    --glass-shadow: rgba(0, 0, 0, 0.4);
     
-    --border-color: #334155;
-    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    --border-color: #3d1519;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
 }
 
 /* Reset and Layout */
@@ -83,24 +85,28 @@ body {
     margin-bottom: 40px;
 }
 
-.brand-icon {
-    font-size: 2rem;
-    color: var(--accent);
-    background: rgba(59, 130, 246, 0.15);
-    padding: 8px;
-    border-radius: 12px;
+.brand-logo-badge {
+    font-size: 1.6rem;
+    color: #fbbf24;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 10px 12px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .brand-text h2 {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.2;
+    color: #ffffff;
+    letter-spacing: -0.02em;
 }
 
 .brand-text span {
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.75);
 }
 
 .nav-menu {
@@ -115,35 +121,40 @@ body {
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    color: #94a3b8;
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
-    border-radius: 10px;
+    border-radius: 12px;
     font-weight: 500;
     font-size: 0.95rem;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
+    border-left: 3px solid transparent;
 }
 
 .nav-item:hover {
-    background: rgba(255,255,255,0.05);
-    color: var(--sidebar-color);
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    transform: translateX(4px);
 }
 
 .nav-item.active {
-    background: var(--accent);
-    color: white;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-weight: 700;
+    border-left: 4px solid #fbbf24;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
 }
 
 .server-info-box {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 14px;
     padding: 16px;
     margin-bottom: 20px;
 }
 
 .info-title {
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: rgba(255, 255, 255, 0.75);
     margin-bottom: 6px;
     text-transform: uppercase;
     font-weight: 600;
@@ -154,8 +165,8 @@ body {
 
 .info-value {
     font-family: monospace;
-    font-size: 1.1rem;
-    color: #38bdf8;
+    font-size: 1.15rem;
+    color: #fbbf24;
     font-weight: 700;
     word-break: break-all;
 }
