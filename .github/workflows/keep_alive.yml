@@ -1,0 +1,16 @@
+name: Keep Render Server Alive 24/7
+
+on:
+  schedule:
+    # Run every 5 minutes, 24 hours a day, 365 days a year
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Classroom Server
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://dongklang-classroom-server.onrender.com/)
+          echo "Pinged Render server at $(date). HTTP Status: $STATUS"
