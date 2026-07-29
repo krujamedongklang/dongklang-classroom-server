@@ -17,18 +17,21 @@ def run_installer():
         messagebox.showerror("Error", "สคริปต์นี้สำหรับระบบปฏิบัติการ Windows เท่านั้น")
         return
     
-    # 1. Ask the teacher for the Server IP
+    # 1. Ask the teacher for the Server Address / Domain
     teacher_ip = simpledialog.askstring(
         "ตั้งค่าระบบนักเรียน",
-        "กรอกหมายเลข IP เครื่องควบคุมของคุณครู (ดูได้ที่หน้าจอแดชบอร์ดด้านซ้ายล่าง):",
-        initialvalue="192.168.1.100"
+        "กรอกโดเมนเซิร์ฟเวอร์ หรือ IP เครื่องควบคุมของคุณครู:",
+        initialvalue="dongklang-classroom-server.onrender.com"
     )
     
     if not teacher_ip:
-        messagebox.showwarning("ยกเลิก", "การติดตั้งถูกยกเลิกเนื่องจากไม่ได้กรอก IP เครื่องครู")
+        messagebox.showwarning("ยกเลิก", "การติดตั้งถูกยกเลิกเนื่องจากไม่ได้กรอกที่อยู่เซิร์ฟเวอร์")
         return
         
     teacher_ip = teacher_ip.strip()
+    
+    # Auto-detect port (443 for Render cloud / HTTPS domain, 8000 for local IP)
+    port = "443" if (".onrender.com" in teacher_ip or not teacher_ip.replace(".", "").isdigit()) else "8000"
     
     try:
         # 2. Install dependencies automatically
@@ -57,7 +60,7 @@ def run_installer():
         config_path = os.path.join(install_dir, "config.json")
         config_data = {
             "server_ip": teacher_ip,
-            "port": "8000"
+            "port": port
         }
         with open(config_path, "w", encoding="utf-8") as f:
             json.dump(config_data, f, indent=4, ensure_ascii=False)
